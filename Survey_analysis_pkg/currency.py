@@ -5,18 +5,21 @@ class SurveyManager:
 
     def __init__(self, title: str, questions: tuple = None):
         """
+        Инициализация опроса.
+
         :param title: Название опроса.
-        :param questions: Кортеж вопросов.
+        :param questions: Кортеж с вопросами.
         """
         self._title = title
         self._questions = list(questions) if questions else []
-        self._respondents = {}  # {имя: [ответы]}
+        self._respondents = {}
 
     def add_respondent(self, name: str) -> bool:
         """
-        Регистрирует нового человека.
+        Добавляет нового респондента.
 
-        :return: True, если добавлен, False - если уже есть.
+        :param name: Имя респондента.
+        :return: True, если добавлен, False - если уже существует.
         """
         if name in self._respondents:
             return False
@@ -25,9 +28,11 @@ class SurveyManager:
 
     def record_answers(self, name: str, answers: list) -> None:
         """
-        Записывает ответы человека.
+        Записывает ответы респондента.
 
-        :raises ValueError: Если человек не найден или ответов не хватает.
+        :param name: Имя респондента.
+        :param answers: Список ответов.
+        :raises ValueError: Если респондент не найден или не совпадает число ответов.
         """
         if name not in self._respondents:
             raise ValueError(f"Респондент '{name}' не найден.")
@@ -37,12 +42,18 @@ class SurveyManager:
 
     @property
     def title(self) -> str:
+        """Возвращает название опроса."""
         return self._title
 
     @property
     def questions(self) -> list:
+        """Возвращает список вопросов."""
         return list(self._questions)
 
     @property
     def respondents(self) -> dict:
+        """Возвращает словарь с ответами респондентов."""
         return self._respondents
+
+if __name__ == '__main__':
+    pass
