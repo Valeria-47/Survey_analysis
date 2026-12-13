@@ -2,25 +2,26 @@
 """Скрипт запуска утилиты опросов."""
 
 import argparse
-from Survey_analysis_pkg import SurveyManager, ReportBuilder, DEFAULT_QUESTIONS
+import survey_analysis_pkg as sap
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Утилита опросов")
     parser.add_argument('--report', help="Файл для сохранения отчета")
     args = parser.parse_args()
 
-    survey = SurveyManager("Курсовой опрос", DEFAULT_QUESTIONS)
+    survey = sap.SurveyManager("Курсовой опрос", sap.DEFAULT_QUESTIONS)
 
     while True:
         print("\nДобавление нового респондента")
         name = input("Введите ваше имя (или Enter, чтобы завершить):\n")
 
-        if name.lower() == '':
+        if not name:
             break
 
         if not survey.add_respondent(name):
             print(f"Ошибка: {name} уже есть.")
             continue
+
         answers = []
         print(f"\nОпрос для {name}:")
         for q in survey.questions:
@@ -33,7 +34,7 @@ if __name__ == '__main__':
             print(f"Ошибка: {e}")
 
     print("\nФормирование отчета...")
-    builder = ReportBuilder(survey)
+    builder = sap.ReportBuilder(survey)
     report = builder.build()
 
     if args.report:
