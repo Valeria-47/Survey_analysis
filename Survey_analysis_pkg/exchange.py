@@ -6,14 +6,19 @@ class ReportBuilder:
     """Класс для создания текстового отчета."""
 
     def __init__(self, survey_manager):
+        """
+        Инициализация строителя отчетов.
+
+        :param survey_manager: Объект SurveyManager.
+        """
         self._survey = survey_manager
         self._calculator = StatsCalculator(survey_manager)
 
     def build(self) -> str:
         """
-        Формирует текстовый отчет по всем респондентам.
+        Формирует текстовый отчет по опросу.
 
-        :return: Строка с отчетом.
+        :return: Строка с готовым отчетом.
         """
         lines = [
             f"ОПРОС: {self._survey.title}",
@@ -27,3 +32,6 @@ class ReportBuilder:
                 lines.append(f"  - {ans}: {count} чел.")
             lines.append("")
         return "\n".join(lines)
+
+if __name__ == '__main__':
+    pass
