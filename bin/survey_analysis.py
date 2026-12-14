@@ -2,7 +2,7 @@
 """Скрипт запуска утилиты опросов."""
 
 import argparse
-import survey_analysis_pkg as sap
+import survey_analysis as sap
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Утилита опросов")
