@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Модуль для расчета статистики."""
 
 class StatsCalculator:
