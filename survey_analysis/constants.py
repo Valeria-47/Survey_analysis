@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Константы для курсовой работы."""
 
 DEFAULT_QUESTIONS = (
