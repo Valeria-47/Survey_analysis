@@ -7,7 +7,7 @@ setup(
     version='0.0.2',
     packages=find_packages('.'),
     scripts=["bin/survey_analysis.py"],
-    url=https://github.com/Valeria-47/survey_analysis.git
+    url='https://github.com/Valeria-47/survey_analysis.git'
     license='Apache-2.0',
     author='Ушакова Валерия',
     description='Курсовой проект: Анализ опросов',
