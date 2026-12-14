@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Пакет для курсовой работы."""
 
 from .currency import SurveyManager
