@@ -11,6 +11,6 @@ setup(
     license='Apache-2.0',
     author='Ушакова Валерия',
     description='Курсовой проект: Анализ опросов',
-    include_package_data=True
+    include_package_data=True,
     install_requires=[],
 )
